@@ -1,6 +1,6 @@
 
 
-## if u dont understand my readme copy past it on ai like https://hackerai.co/  and ask for explain it
+## if u dont understand my readme copy past it on ai like chatgpt  and ask for explain it
 
 
 ## Keystroke Logger — Penetration Testing Tool
