@@ -1,94 +1,143 @@
+# ⌨️ Keystroke Logger — Security Research Project
 
+<p align="center">
+  **Python-Based Keystroke Monitoring Research**
+  
+  Educational Project • Python • HTTP • Security Research
+</p>
 
-## if u dont understand my readme copy past it on ai like chatgpt  and ask for explain it
+---
 
+## 📖 About This Project
 
-## Keystroke Logger — Penetration Testing Tool
+This project explores how keystroke-monitoring software works and how captured input can be handled by a separate server in a controlled security-testing environment.
 
+It demonstrates concepts related to:
+
+- Keyboard event monitoring
+- Client-server communication
+- HTTP POST requests
+- JSON data handling
+- Log management
+- Security awareness and endpoint protection
+
+**Note:** This project is intended strictly for authorised, consent-based testing in isolated lab environments.
+
+---
+
+## 📂 Project Structure
+
+```text
 keylogger-pentest/
-├── keylogger.py          # Client — Client-side keystroke logger
-├── receiver.py /r.py     # — Server to capture exfiltrated logs
-└── README.md             # — This file
+│
+├── keylogger.py       # Client-side monitoring component
+├── receiver.py        # Server-side log receiver
+├── README.md          # Project documentation
+│
+└── received_logs.txt  # Local demonstration logs
+```
 
+---
 
+## 🧰 Technologies Used
 
+| Technology | Purpose |
+|---|---|
+| Python 3.9+ | Main programming language |
+| pynput | Keyboard event handling |
+| requests | HTTP communication |
+| PyInstaller | Python application packaging |
+| HTTP Server | Client-server communication |
 
-↓ sends POST requests (every 30s)
-receiver.py (attacker machine, port 8082)
+---
 
+## 🔄 Project Architecture
 
+The project demonstrates a client-server architecture.
 
-1️⃣ Install Python dependencies
-install Python 3.9+ from Recommended stable version from Python.org:
+```text
+┌─────────────────────────┐
+│     CLIENT MACHINE      │
+│                         │
+│     keylogger.py        │
+│                         │
+│  Keyboard Event Handler │
+│           │             │
+│           ▼             │
+│     Data Processing     │
+│           │             │
+│           ▼             │
+│     HTTP POST Request   │
+└───────────┬─────────────┘
+            │
+            │ HTTP / JSON
+            ▼
+┌─────────────────────────┐
+│      SERVER MACHINE     │
+│                         │
+│      receiver.py        │
+│                         │
+│      HTTP Server        │
+│           │             │
+│           ▼             │
+│     Data Processing     │
+│           │             │
+│           ▼             │
+│      Log Storage        │
+└─────────────────────────┘
+```
 
-and
+---
 
+## 📚 Learning Objectives
 
-pip install pynput requests
-2️⃣ On the attacker machine — Start the receiver
+Through this project, the main learning objectives are:
 
+1. Understand keyboard event handling in Python.
+2. Learn basic client-server architecture.
+3. Understand HTTP POST requests.
+4. Learn how JSON data is transferred.
+5. Understand how monitoring software can create security risks.
+6. Explore endpoint security and detection concepts.
 
+---
 
-# Start the log capture server
-python3 receiver.py
+## 🛡️ Security Considerations
 
+Keystroke monitoring involves sensitive information.
 
+For this reason:
 
+- Only use explicitly authorised test environments.
+- Never monitor another person's keyboard without informed consent.
+- Never collect passwords, personal messages, or confidential information.
+- Do not distribute monitoring software to unsuspecting users.
+- Keep demonstration data local and protected.
+- Stop monitoring when the authorised test ends.
 
-You should see:
-[*] Keylog receiver listening on http://0.0.0.0:8082
-[*] Saving keystrokes to: received_logs.txt
-[*] Press Ctrl+C to stop
+---
 
-3️⃣ On the target machine — Deploy the keylogger
-python3 keylogger.py
+## ⚖️ Legal Disclaimer
 
+This project is provided exclusively for educational purposes and authorised security research.
 
+Permitted environments include:
 
+- Systems you own.
+- Isolated virtual machines.
+- Controlled cybersecurity laboratories.
+- Environments where you have explicit written authorisation.
 
-   or
+Unauthorised monitoring or collection of another person's information may violate applicable laws.
 
-   create its exe file and send through whatsaap or any other social media
-   laberires for creating exe
+The author is not responsible for misuse of this project.
 
+---
 
+## 🚀 Final Note
 
+**Learn how security tools work. Understand their risks. Build better defences.**
 
- # Build on your attacker machine
-pip install pyinstaller = dependence for exe
-pyinstaller --onefile --noconsole keylogger.py == command to create exe
-# Distribute dist/keylogger.exe to target
-
-
-
-
-# important laberires for loger.py
-python -m pip install pynput requests
-
-
-
-
-
-# how this project works 
-┌──────────────────────┐         Every 30s ┌──────────────────────┐
-│   TARGET MACHINE     │  POST     │   ATTACKER MACHINE   │
-│                      │──────────►│                      │
-│  keylogger.py        │  JSON     │  receiver.py         │
-│                      │◄──────────│                      │
-│  ┌─ pynput listens   │  200 OK   │  ┌─ HTTP Server      │
-│  │  to keystrokes    │           │  │  (port 8082)      │
-│  ├─ Logs to file     │           │  ├─ Saves to         │
-│  ├─ Buffers in mem   │           │  │  received_logs.txt│
-│  └─ POSTs every 30s  │           │  └─ Prints to stdout │
-└──────────────────────┘           └──────────────────────┘
-
-
-
-Legal Disclaimer
-This tool is provided exclusively for authorized security testing. Use only on:
-
-Systems you own
-Systems where you have explicit written authorization
-Authorized CTF/lab environments
-Unauthorized use violates computer fraud laws (CFAA, Computer Misuse Act, etc.).
-
+<p align="center">
+  Made with ❤️ and Python
+</p>
